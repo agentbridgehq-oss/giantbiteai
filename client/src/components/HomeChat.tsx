@@ -5,10 +5,9 @@ import { streamCoach } from "../lib/api";
 import { canUseCoach, consumeCoachMessage, getState } from "../lib/storage";
 
 const SUGGESTIONS = [
-  "What can I cook with eggs and rice?",
-  "Safe temperature for chicken?",
-  "Quick substitute for buttermilk?",
-  "Easy dinner for two seniors?",
+  "Eggs and rice ideas?",
+  "Chicken temperature?",
+  "Buttermilk swaps?",
 ];
 
 export default function HomeChat() {
@@ -41,7 +40,7 @@ export default function HomeChat() {
 
   return (
     <div className="w-full">
-      <p className="mb-2 text-left text-sm font-bold text-gray-300">Try a free coach question</p>
+      <p className="mb-2 text-left text-sm font-bold text-gray-300">Ask the cooking coach</p>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -56,8 +55,8 @@ export default function HomeChat() {
           id="home-coach"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder="Ask anything about cooking…"
-          className="min-h-[48px] flex-1 bg-transparent px-2 py-2 text-base text-white placeholder-gray-500 outline-none"
+          placeholder="What can I use instead of butter?"
+          className="min-w-0 min-h-[48px] flex-1 bg-transparent px-2 py-2 text-base text-white placeholder-gray-500 outline-none"
         />
         <button
           type="submit"

@@ -11,7 +11,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">
         <Logo />
         <nav
-          className="hidden items-center gap-1 text-base font-semibold text-gray-300 lg:flex"
+          className="hidden items-center text-base font-semibold text-gray-300 xl:flex"
           aria-label="Primary"
         >
           <a href="#tools" className="rounded-full px-3 py-2 hover:bg-char-800 hover:text-white">
@@ -31,12 +31,22 @@ export default function SiteHeader() {
           </Link>
         </nav>
         <div className="flex flex-wrap items-center gap-2">
-          <ComfortBar compact />
+          <details className="display-options" onKeyDown={e => {
+            if (e.key === "Escape") {
+              e.currentTarget.open = false;
+              e.currentTarget.querySelector("summary")?.focus();
+            }
+          }} onBlur={e => {
+            if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
+          }}>
+            <summary aria-label="Display settings">Aa</summary>
+            <ComfortBar />
+          </details>
           <Link
             to="/cook"
-            className="btn-launch inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 py-2.5 text-sm font-semibold tracking-tight text-white transition"
+            className="btn-launch inline-flex min-h-[44px] items-center justify-center rounded-lg px-3 py-2.5 text-sm font-semibold tracking-tight text-white transition"
           >
-            Launch app
+            Open app
           </Link>
         </div>
       </div>
